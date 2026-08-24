@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ClimaNow: consulte o clima atual e a previsão dos próximos dias para qualquer cidade.">
+    <meta name="theme-color" content="#2563eb">
+    <title>ClimaNow | Previsão do Tempo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <header class="header">
+            <div>
+                <p class="eyebrow">PREVISÃO DO TEMPO</p>
+                <h1>ClimaNow</h1>
+                <p>Consulte as condições climáticas de qualquer cidade.</p>
+            </div>
+
+            <button id="themeButton" class="theme-button" type="button"
+                aria-label="Ativar tema escuro" title="Alternar tema">
+                🌙
+            </button>
+        </header>
+
+        <section class="search-section" aria-label="Pesquisar cidade">
+            <form id="searchForm" class="search-box">
+                <label class="sr-only" for="cityInput">Nome da cidade</label>
+                <input
+                    type="search"
+                    id="cityInput"
+                    placeholder="Digite uma cidade..."
+                    autocomplete="off"
+                    enterkeyhint="search"
+                    required
+                >
+                <button type="submit" id="searchButton">
+                    <span aria-hidden="true">🔍</span> Pesquisar
+                </button>
+            </form>
+            <p id="errorMessage" class="error" role="alert" aria-live="assertive"></p>
+        </section>
+
+        <section id="loading" class="loading hidden" aria-live="polite" aria-busy="true">
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Buscando informações...</p>
+        </section>
+
+        <section id="weatherContent" class="weather-content hidden" aria-live="polite">
+            <div class="current-weather">
+                <div class="location">
+                    <span aria-hidden="true">📍</span>
+                    <div>
+                        <h2 id="cityName">—</h2>
+                        <p id="date">—</p>
+                    </div>
+                </div>
+
+                <div class="weather-main">
+                    <div class="weather-icon" aria-hidden="true">
+                        <span id="weatherIcon">☀️</span>
+                    </div>
+                    <div class="temperature">
+                        <span id="temperature">--</span><sup>°C</sup>
+                    </div>
+                    <p id="weatherDescription">—</p>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-card">
+                        <span class="detail-icon" aria-hidden="true">💧</span>
+                        <div>
+                            <span>Umidade</span>
+                            <strong id="humidity">--%</strong>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <span class="detail-icon" aria-hidden="true">💨</span>
+                        <div>
+                            <span>Vento</span>
+                            <strong id="windSpeed">-- km/h</strong>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <span class="detail-icon" aria-hidden="true">🌡️</span>
+                        <div>
+                            <span>Sensação</span>
+                            <strong id="feelsLike">--°C</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="forecast-section" aria-labelledby="forecastTitle">
+                <div class="section-title">
+                    <div>
+                        <p class="section-kicker">PRÓXIMOS DIAS</p>
+                        <h2 id="forecastTitle">Previsão dos próximos 5 dias</h2>
+                    </div>
+                </div>
+                <div id="forecast" class="forecast"></div>
+            </section>
+        </section>
+
+        <section id="welcome" class="welcome">
+            <div class="welcome-icon" aria-hidden="true">🌤️</div>
+            <h2>Olá! Vamos descobrir o clima?</h2>
+            <p>Digite o nome de uma cidade acima para consultar as condições atuais e a previsão dos próximos dias.</p>
+        </section>
+
+        <footer>
+            <p>Projeto de portfólio • Dados meteorológicos por Open-Meteo</p>
+        </footer>
+    </main>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
